@@ -1,0 +1,56 @@
+# Tips for using fewer tokens in Claude Code
+
+These tips come from measuring my own Claude Code use over several weeks of agent-heavy work: pull requests, reviews, security checks and background agents. None of them skips a safety step. They only cut the work spent getting through each step.
+
+The full rule set, with the numbers behind each rule, is in [claude-skills/efficiency.md](https://github.com/manojkhanwalkar/claude-skills/blob/master/efficiency.md).
+
+## What the numbers showed
+
+- **Re-reading the conversation is most of the bill.** About 97% of input tokens were cache reads. Every turn re-reads everything before it, so a long session costs more with every step.
+- **Background agents add up.** They used 30–40% of all tokens. One agent that worked through a batch of PRs used about 110M tokens by itself.
+- **The same large result gets loaded again and again.** A 40K-character connector guide was loaded about 40 times in two weeks, and web pages returned about 2.5M characters.
+- **Following the rules helps.** Two weeks after adopting them, main-session tokens fell about 30%, the largest agent fell about 80%, and polling fell about 40%.
+
+## Sessions
+
+1. **Start a fresh session for each major task** (`/clear`). Keep the state in PRs, docs and memory files, not in the conversation.
+2. **Don't let a session reach compaction.** If you are near the limit, write down where you are and start over.
+
+## Reading
+
+3. **Read big files by range.** Run grep or an outline first, then read the lines you need. A whole-file read of a 2,000-line file can return 50–100K characters.
+4. **Load a long reference once per session**, such as a connector's guide or a skill's references, and load only the topics you need. Don't reload it. Put the parts an agent needs in its brief.
+5. **Fetch a web page once, with a focused question.** Keep the URL and the sentence you need, and don't fetch the page again.
+6. **Trim command output.** Use `| tail -50`, `-q` flags, or `> log 2>&1` and then grep the log. A full build log in context costs more than the build.
+
+## Builds and CI
+
+7. **Run only the tests for what changed** (`mvn -pl <module> -am`, `-Dtest=…`, `pytest path/`). Let CI run the full suite and the coverage gate.
+8. **Wait for CI with one background command that reports once** (`gh pr checks <n> --watch`). Don't poll with `sleep` and repeated status checks.
+
+## Agents
+
+9. **Give each background agent one PR or task, with a scoped brief.** Never give one agent a batch: its context grows with every item.
+10. **Run at most about 3 agents at a time**, and queue the rest. Too many at once hit rate limits, and agents lose work when they are cut off.
+11. **Use the strongest model only for code and security reviews.** Dependabot reviews, CI fixes, cleanup, watchers, docs and packaging run fine on a smaller model (`model: sonnet` or `haiku`).
+12. **Use one progress signal per job:** either the agent's final report or a watcher, not both.
+13. **Ask reviewers for a findings table**, one line per finding plus one "checked and fine" line, not a long report.
+
+## Pull requests
+
+14. **Scale the review to the change.** Small PRs (under about 250 changed lines) get a self-review, and larger ones get an independent agent. Skip walkthroughs on small, docs-only and Dependabot PRs.
+15. **Group Dependabot minor and patch bumps weekly**, one PR per ecosystem.
+16. **Batch small docs and wording fixes** into one PR per repository. Every PR has a fixed cost.
+17. **Run all security checks in one pass over the diff**, not one pass per check.
+
+## Skills
+
+18. **Keep skill descriptions short**: about 200 characters, with trigger words, a "Not for" and the main arguments. Put the details in the skill body. Claude Code's skill listing has a budget of about 1% of the context window. Beyond it, some skills appear without descriptions and trigger less reliably.
+
+## Measure, don't guess
+
+19. **Measure again about every 10 days.** Claude Code keeps session transcripts locally. My [`token-efficiency-review`](https://github.com/manojkhanwalkar/claude-skills/tree/master/token-efficiency-review) skill reads only their numbers (tokens, tool result sizes, agents, polling and the skill listing), never their content. It writes a local report and proposes rule changes through a reviewed PR. Run `/usage` for a quick check.
+
+## What not to cut
+
+Never trade safety for tokens. Every change still goes through a PR, CI still runs the full suite and the coverage gate, security checks still run whenever the diff can trigger them, and nothing merges with failing CI or an open serious finding.
