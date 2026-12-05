@@ -45,7 +45,7 @@ The full rule set, with the numbers behind each rule, is in [claude-skills/effic
 
 ## Skills
 
-18. **Keep skill descriptions short**: about 200 characters, with trigger words, a "Not for" and the main arguments. Put the details in the skill body. Claude Code's skill listing has a budget of about 1% of the context window. Beyond it, some skills appear without descriptions and trigger less reliably.
+18. **Keep skill descriptions short**: about 200 characters, with trigger words, a "Not for" and the main arguments. Put the details in the skill body. Claude Code's skill listing has a budget of 1% of the context window by default, at about 4 characters per token. That is about 8,000 characters at a 200K context, shared with built-in and plugin skills. The `skillListingBudgetFraction` setting in `~/.claude/settings.json` raises it; at `0.02`, the budget is about 16,000 characters. Beyond the budget, some skills appear without descriptions and trigger less reliably. Check the setting before you count yourself over budget: my own review first reported an overflow against 1% while my setting was 2%. Short descriptions still save context in every session.
 
 ## Measure, don't guess
 
