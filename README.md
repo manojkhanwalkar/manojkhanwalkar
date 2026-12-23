@@ -2,16 +2,32 @@
 
 Software engineering executive working on how to build AI agents that are dependable, testable and understood, and on teaching the techniques behind them. I build with [Claude Code](https://claude.com/claude-code).
 
-## Claude Code skills
+## Claude Code skills: an engineering team's discipline, as a plugin
 
-[claude-skills](https://github.com/manojkhanwalkar/claude-skills) is a set of 34 Claude Code skills that take code from pull request to merge: independent reviews, CI fixes, security, compliance and accessibility checks, performance and resilience reviews, and codebase upkeep. Every change goes through a reviewed PR with green CI, and the skills follow a small set of working rules that your own `CLAUDE.md` can override.
+[claude-skills](https://github.com/manojkhanwalkar/claude-skills) is the toolkit I wished existed: **46 Claude Code skills, about 5,400 lines of carefully tuned instructions, built and refined over more than 90 reviewed pull requests**. Together they take a change from first commit to merge the way a strong engineering team would, with an independent review, a security pass, green CI and nothing skipped when it is inconvenient.
+
+**What the skills cover**
+
+- **Pull request lifecycle:** `pr-review` runs an independent review and security pass, fixes what it finds with tests, posts a findings table and merges only on green CI. Around it sit `fix-ci`, `resolve-conflicts`, `pr-walkthrough`, `pr-triage`, `post-merge-sync` and `deep-review` for whole codebases.
+- **Security, compliance and accessibility:** OWASP Top 10 and a separate OWASP LLM and agentic Top 10 audit, `logic-flaw-audit` for the authorization and business-logic bugs scanners miss, `threat-model`, `crypto-review` (including post-quantum migration), `secret-history-scan`, `service-auth`, SOX, PCI and PII checks, GDPR, AI Act and other digital-regulation checks, and WCAG 2.2 AA accessibility.
+- **Code quality:** performance, concurrency and API audits, resilience, observability, SLOs and runbooks, Google Java Style, Java modernization, design patterns, test generation to a 95% target and in-source documentation.
+- **Agents and MCP:** skills that build A2A agents and MCP servers, evaluate agents (golden conversations, tool calls, cost and latency budgets), cut LLM spend, and turn a research paper into a prototype with a measured finding.
+- **Building and porting:** spec authoring, language ports, AWS emulator fidelity testing, end-to-end harnesses.
+
+**Why it is more than a prompt collection**
+
+- **Shared contract:** the 24 review, audit and builder skills follow one audit contract (`--diff`, `--report-only`, `--fix`, `--out`) and one set of conventions, so they behave the same way and compose.
+- **Built for token budgets:** each skill's description is held under a size limit, and category plugins plus per-project profiles load only the skills a project needs, so the always-on cost stays small.
+- **Engineered like production software:** every change to the skills goes through a reviewed PR and six CI checks (skill validation, an index check, script tests held to 98% coverage, CodeQL, dependency review and secret scanning), with actions pinned and tokens least-privilege.
+- **Honest about privacy:** the plugin has no hooks, telemetry or bundled credentials, and its README lists exactly what it reads, runs and sends.
+- **Easy to adopt:** a ten-minute getting-started guide, a guided tour of the skills and the working rules behind them, and a plugin prepared for Anthropic's plugin directory.
 
 ```bash
 claude plugin marketplace add manojkhanwalkar/claude-skills
 claude plugin install manoj-skills@manoj-claude-skills
 ```
 
-New to it? Start with the [guided tour of the skills and working rules](https://github.com/manojkhanwalkar/claude-skills/blob/master/docs/SKILLS-AND-RULES.md).
+New to it? Start with the [ten-minute getting-started guide](https://github.com/manojkhanwalkar/claude-skills/blob/master/docs/GETTING-STARTED.md), then take the [guided tour of the skills and working rules](https://github.com/manojkhanwalkar/claude-skills/blob/master/docs/SKILLS-AND-RULES.md).
 
 ## AWS Emulator testing
 
@@ -48,6 +64,6 @@ If you want to learn how agents really work, start at [the concepts guide](https
 
 ## Public repositories
 
-- [claude-skills](https://github.com/manojkhanwalkar/claude-skills): the Claude Code skills above, installable as a plugin.
+- [claude-skills](https://github.com/manojkhanwalkar/claude-skills): 46 Claude Code skills that take code from pull request to merge with independent review, security and CI discipline, installable as a plugin.
 - [LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents): a free course in code on building LLM agents in Java, from first principles to advanced techniques.
 - [aws-emulator-samples](https://github.com/manojkhanwalkar/aws-emulator-samples): commented Java samples for using AWS Emulator with the AWS SDK for Java 2.x.
