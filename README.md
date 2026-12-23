@@ -1,6 +1,6 @@
 # Hi, I'm Manoj
 
-Software engineer building with [Claude Code](https://claude.com/claude-code).
+Software engineer working on how to build AI agents that are dependable, testable and understood, and on teaching the techniques behind them. I build with [Claude Code](https://claude.com/claude-code).
 
 ## Claude Code skills
 
@@ -24,13 +24,23 @@ I test [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what
 
 The expected AWS behavior in my reports comes from AWS documentation and API models, not from comparing against a live AWS account.
 
-## Learning about agents in Java
+## Agents, explained by building them
 
-[LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents) is my sandbox for building LLM agents in Java with [LangChain4j](https://github.com/langchain4j/langchain4j), [LangGraph4j](https://github.com/langgraph4j/langgraph4j) and [Ollama](https://ollama.com). Everything runs locally, with no cloud API keys, and every sample also runs without a model: it takes its LLM as a plain function and ships a scripted placeholder, so the unit tests never need Ollama.
+Most material on AI agents stops at a demo. I think the useful part starts after it: how an agent decides what to do, how it fails, how you test it without paying for a model call, and how you keep it safe when it can act. I am building [LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents), a free, open-source course in code, to teach exactly that: about 100 runnable Java samples and a 57-chapter guide that explain each technique and show it working. It uses [LangChain4j](https://github.com/langchain4j/langchain4j), [LangGraph4j](https://github.com/langgraph4j/langgraph4j) and [Ollama](https://ollama.com), runs fully on your own machine, and needs no API key.
 
-- **What is in it:** about 100 sample classes with a concepts guide of 57 chapters in 13 parts. They cover tool calling and MCP, graph workflows, memory and context management, planning and reflection, multi-agent patterns and agent-to-agent protocols, evaluation, guardrails, and retrieval-augmented generation in depth: chunking, query rewriting, contextual retrieval, access-controlled search, GraphRAG, evaluating RAG, and agentic RAG (retrieval as a tool, adaptive routing, Self-RAG, a research agent). The first swarm samples are being added.
-- **How it is built:** a pipeline of Claude Code agents. One writes a sample, a second reviews it independently and fixes what it finds with tests, and a third waits for green CI and merges. Each sample is one pull request with a guide chapter, a README row and unit tests, and the build holds a 95% line-coverage gate, Google Java Style and Error Prone checks, and CodeQL.
-- **What the reviews catch:** the reviews have found real bugs, such as a parser that matched a label anywhere in a reply instead of at the start of a line, a worker that kept calling the model after its deadline, and documentation that promised a guarantee the code did not give. The fixes land in the same pull request with tests.
+**Built for learning.** Every sample runs without a model, because it takes its LLM as a plain function and ships a scripted placeholder. You can read the code, run it, break it and watch the unit tests explain it, then switch to a real local model when you are ready. Each chapter says what the technique is, how the sample does it, what to look for in the output, what to try, and what changes in production.
+
+**Advanced techniques, not just the basics.** The guide goes well past tool calling:
+
+- **Retrieval in depth:** chunking trade-offs, query rewriting, contextual retrieval, access-controlled search, GraphRAG and how to measure a RAG system.
+- **Agentic RAG:** retrieval as a tool, adaptive routing that escalates to stronger strategies, Self-RAG that critiques its own answer, and a research agent that plans, searches in parallel and has its citations checked in code.
+- **Orchestration and memory:** graph workflows, durable resume, time travel, long-term memory and context compaction.
+- **Multi-agent systems:** handoffs, debate, sub-agents, the A2A protocol and decentralized swarms (blackboards and contract nets, with the budgets that stop them).
+- **Reliability and safety:** evaluation of answers and trajectories, guardrails, tool permissions, treating MCP servers as untrusted, prompt-injection defenses, retries and cost controls.
+
+**Engineered the way I say agents should be.** The repository is itself a worked example of agent-assisted engineering. Claude Code agents write each sample, a second independent agent reviews it and fixes what it finds with tests, and a third merges only on green CI. Every sample is one pull request, with a 95% line-coverage gate, Google Java Style, Error Prone and CodeQL. The reviews have caught real bugs: a parser that read a label anywhere in a reply instead of at the start of a line, a worker that kept calling the model after its deadline, and documentation that promised a guarantee the code did not give. I write about those failure modes in the chapters, because they are what teach the most.
+
+If you want to learn how agents really work, start at [the concepts guide](https://github.com/manojkhanwalkar/LearningAboutAgents/blob/main/docs/README.md) and run the first sample. Issues and ideas are welcome.
 
 ## Tips
 
@@ -39,5 +49,5 @@ The expected AWS behavior in my reports comes from AWS documentation and API mod
 ## Public repositories
 
 - [claude-skills](https://github.com/manojkhanwalkar/claude-skills): the Claude Code skills above, installable as a plugin.
-- [LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents): Java samples and a concepts guide for building LLM agents, as described above.
+- [LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents): a free course in code on building LLM agents in Java, from first principles to advanced techniques.
 - [aws-emulator-samples](https://github.com/manojkhanwalkar/aws-emulator-samples): commented Java samples for using AWS Emulator with the AWS SDK for Java 2.x.
