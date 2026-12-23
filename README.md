@@ -69,6 +69,17 @@ Agent-heavy work gets expensive fast, and most advice on cutting cost is a guess
 
 Read the practical version: [Using fewer tokens in Claude Code](token-efficiency-tips.md), 19 tips on sessions, reading, builds, agents, reviews and skill listings, each one measured.
 
+More tips from the same work:
+
+- [Running a pipeline of coding agents](agent-pipeline-tips.md): coder, reviewer and merger agents on different examples, stacked branches and one merge at a time.
+- [Bugs that independent reviewers keep finding](review-bug-classes.md): ten classes of defect in agent and LLM code, with fixes.
+- [Testing LLM code without a model](testing-llm-code-without-a-model.md): scripted placeholders, fake clocks and tests that fail without the fix.
+- [Hardening prompts and replies](hardening-llm-prompts.md): fencing untrusted text, strict parsing and failing closed.
+- [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 42 AWS Emulator reports.
+- [Writing specs coding agents can build from](specs-agents-can-build-from.md): Teaches, Design, Placeholder, Tests, README row.
+- [CI as the gate for agent-written code](ci-gates-for-agent-output.md): coverage, style, Error Prone and pinned actions.
+- [Keeping skill listings within budget](skill-listing-budget.md): measured limits and category plugins.
+
 ## Public repositories
 
 - [claude-skills](https://github.com/manojkhanwalkar/claude-skills): 46 Claude Code skills that take code from pull request to merge with independent review, security and CI discipline, installable as a plugin.
