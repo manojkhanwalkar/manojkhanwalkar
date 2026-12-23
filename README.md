@@ -31,7 +31,7 @@ New to it? Start with the [ten-minute getting-started guide](https://github.com/
 
 ## AWS Emulator testing
 
-I test [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html), AWS's local emulator of the AWS APIs, and report where it behaves differently from AWS. Between 20 November and 23 December 2026 I filed 42 issues on [aws/aws-emulator](https://github.com/aws/aws-emulator/issues?q=is%3Aissue+author%3Amanojkhanwalkar); 22 are closed so far and 20 are open.
+I test [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html), AWS's local emulator of the AWS APIs, and report where it behaves differently from AWS. Between 20 November and 23 December 2026 I filed 58 issues on [aws/aws-emulator](https://github.com/aws/aws-emulator/issues?q=is%3Aissue+author%3Amanojkhanwalkar); 22 are closed so far and 36 are open.
 
 - **What I found:** requests the emulator accepts and AWS refuses (invalid names, ranges, policy documents and limits), and operations it answers differently. Services covered include S3, DynamoDB, SQS, SNS, IAM, KMS, Lambda, EC2, ECS, ECR, ELBv2, RDS, API Gateway, Cognito, EventBridge, Step Functions, CloudWatch, Route 53, SES, Firehose and Kinesis.
 - **How I test:** hand-written probes with boto3 and the AWS CLI for the services most people use, and a generator that reads the constraints in each API's own service model (length, range, pattern, enum, list size) and sends valid requests with one member made invalid. Across about 290 services, it flagged the cases in the three newest issues.
@@ -75,7 +75,7 @@ More tips from the same work:
 - [Bugs that independent reviewers keep finding](review-bug-classes.md): ten classes of defect in agent and LLM code, with fixes.
 - [Testing LLM code without a model](testing-llm-code-without-a-model.md): scripted placeholders, fake clocks and tests that fail without the fix.
 - [Hardening prompts and replies](hardening-llm-prompts.md): fencing untrusted text, strict parsing and failing closed.
-- [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 42 AWS Emulator reports.
+- [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 58 AWS Emulator reports.
 - [Writing specs coding agents can build from](specs-agents-can-build-from.md): Teaches, Design, Placeholder, Tests, README row.
 - [CI as the gate for agent-written code](ci-gates-for-agent-output.md): coverage, style, Error Prone and pinned actions.
 - [Keeping skill listings within budget](skill-listing-budget.md): measured limits and category plugins.
