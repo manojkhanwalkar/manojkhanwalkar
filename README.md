@@ -24,6 +24,14 @@ I test [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what
 
 The expected AWS behavior in my reports comes from AWS documentation and API models, not from comparing against a live AWS account.
 
+## Learning about agents in Java
+
+[LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents) is my sandbox for building LLM agents in Java with [LangChain4j](https://github.com/langchain4j/langchain4j), [LangGraph4j](https://github.com/langgraph4j/langgraph4j) and [Ollama](https://ollama.com). Everything runs locally, with no cloud API keys, and every sample also runs without a model: it takes its LLM as a plain function and ships a scripted placeholder, so the unit tests never need Ollama.
+
+- **What is in it:** about 100 sample classes with a concepts guide of 57 chapters in 13 parts. They cover tool calling and MCP, graph workflows, memory and context management, planning and reflection, multi-agent patterns and agent-to-agent protocols, evaluation, guardrails, and retrieval-augmented generation in depth: chunking, query rewriting, contextual retrieval, access-controlled search, GraphRAG, evaluating RAG, and agentic RAG (retrieval as a tool, adaptive routing, Self-RAG, a research agent). The first swarm samples are being added.
+- **How it is built:** a pipeline of Claude Code agents. One writes a sample, a second reviews it independently and fixes what it finds with tests, and a third waits for green CI and merges. Each sample is one pull request with a guide chapter, a README row and unit tests, and the build holds a 95% line-coverage gate, Google Java Style and Error Prone checks, and CodeQL.
+- **What the reviews catch:** the reviews have found real bugs, such as a parser that matched a label anywhere in a reply instead of at the start of a line, a worker that kept calling the model after its deadline, and documentation that promised a guarantee the code did not give. The fixes land in the same pull request with tests.
+
 ## Tips
 
 - [Using fewer tokens in Claude Code](token-efficiency-tips.md): measured tips for keeping token use down without skipping a safety step.
@@ -31,4 +39,5 @@ The expected AWS behavior in my reports comes from AWS documentation and API mod
 ## Public repositories
 
 - [claude-skills](https://github.com/manojkhanwalkar/claude-skills): the Claude Code skills above, installable as a plugin.
+- [LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents): Java samples and a concepts guide for building LLM agents, as described above.
 - [aws-emulator-samples](https://github.com/manojkhanwalkar/aws-emulator-samples): commented Java samples for using AWS Emulator with the AWS SDK for Java 2.x.
