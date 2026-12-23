@@ -1,6 +1,6 @@
 # Tips for using fewer tokens in Claude Code
 
-These tips come from measuring my own Claude Code use over several weeks of agent-heavy work: pull requests, reviews, security checks and background agents. None of them skips a safety step. They only cut the work spent getting through each step.
+These tips are not folklore. They come from measuring my own Claude Code use over several weeks of agent-heavy work (pull requests, reviews, security checks and background agents), reading token counts and tool-result sizes out of local session transcripts, and then tuning the workflow against what the numbers showed. After the first round, main-session tokens fell about 30%, the largest agent fell about 80% and polling fell about 40%. None of the tips skips a safety step: they only cut the work spent getting through each step.
 
 The full rule set, with the numbers behind each rule, is in [claude-skills/efficiency.md](https://github.com/manojkhanwalkar/claude-skills/blob/master/efficiency.md).
 

@@ -58,9 +58,16 @@ Most material on AI agents stops at a demo. I think the useful part starts after
 
 If you want to learn how agents really work, start at [the concepts guide](https://github.com/manojkhanwalkar/LearningAboutAgents/blob/main/docs/README.md) and run the first sample. Issues and ideas are welcome.
 
-## Tips
+## Token efficiency: measured, not guessed
 
-- [Using fewer tokens in Claude Code](token-efficiency-tips.md): measured tips for keeping token use down without skipping a safety step.
+Agent-heavy work gets expensive fast, and most advice on cutting cost is a guess. I measured mine. Over several weeks of pull requests, reviews, security checks and background agents, I read the numbers out of my own Claude Code transcripts, found where the tokens actually went, and tuned the workflow against them, without ever relaxing a safety gate.
+
+- **What the data showed:** about 97% of input tokens were cache re-reads of a growing conversation, background agents used 30 to 40% of everything, one batch-working agent burned about 110M tokens by itself, and a single 40K-character guide was reloaded about 40 times in two weeks.
+- **What it bought:** after I adopted the rules, main-session tokens fell about 30%, the largest agent fell about 80% (from about 110M to about 20M) and polling fell about 40%. A later pass moved routine work from the strongest model to cheaper tiers, after finding that 98% of agent tokens had been going to the most expensive one.
+- **The system behind it:** [19 rules](https://github.com/manojkhanwalkar/claude-skills/blob/master/efficiency.md), each with the number that justified it, enforced inside my skills. A [`token-efficiency-review`](https://github.com/manojkhanwalkar/claude-skills/tree/master/token-efficiency-review) skill re-measures every 10 days from local transcripts, reading only counts and sizes, never your content, and proposes changes backed by data.
+- **The rule that matters most:** none of it trades safety for tokens. Every change still goes through a reviewed PR, CI still runs the full suite and coverage gate, and security checks still run. The savings come from doing the same checks with less waste.
+
+Read the practical version: [Using fewer tokens in Claude Code](token-efficiency-tips.md), 19 tips on sessions, reading, builds, agents, reviews and skill listings, each one measured.
 
 ## Public repositories
 
