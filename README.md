@@ -1,6 +1,6 @@
 # Hi, I'm Manoj
 
-Software engineer working on how to build AI agents that are dependable, testable and understood, and on teaching the techniques behind them. I build with [Claude Code](https://claude.com/claude-code).
+Software engineering executive working on how to build AI agents that are dependable, testable and understood, and on teaching the techniques behind them. I build with [Claude Code](https://claude.com/claude-code).
 
 ## Claude Code skills
 
