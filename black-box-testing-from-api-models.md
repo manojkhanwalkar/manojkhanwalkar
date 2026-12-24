@@ -1,6 +1,6 @@
 # Black-box testing a service from its API model
 
-My [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html) testing found 58 behavioral differences between the emulator and AWS in about a month. The method scales because the API's own service model does the heavy lifting.
+My [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html) testing found 99 behavioral differences between the emulator and AWS in about a month. The method scales because the API's own service model does the heavy lifting.
 
 ## The method
 
