@@ -31,10 +31,10 @@ New to it? Start with the [ten-minute getting-started guide](https://github.com/
 
 ## AWS Emulator testing
 
-I test [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html), AWS's local emulator of the AWS APIs, and report where it behaves differently from AWS. Between 20 November and 23 December 2026 I filed 58 issues on [aws/aws-emulator](https://github.com/aws/aws-emulator/issues?q=is%3Aissue+author%3Amanojkhanwalkar); 22 are closed so far and 36 are open.
+I test [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html), AWS's local emulator of the AWS APIs, and report where it behaves differently from AWS. Between 20 November and 24 December 2026 I filed 99 issues on [aws/aws-emulator](https://github.com/aws/aws-emulator/issues?q=is%3Aissue+author%3Amanojkhanwalkar); 22 are closed so far and 77 are open.
 
-- **What I found:** requests the emulator accepts and AWS refuses (invalid names, ranges, policy documents and limits), and operations it answers differently. Services covered include S3, DynamoDB, SQS, SNS, IAM, KMS, Lambda, EC2, ECS, ECR, ELBv2, RDS, API Gateway, Cognito, EventBridge, Step Functions, CloudWatch, Route 53, SES, Firehose and Kinesis.
-- **How I test:** hand-written probes with boto3 and the AWS CLI for the services most people use, and a generator that reads the constraints in each API's own service model (length, range, pattern, enum, list size) and sends valid requests with one member made invalid. Across about 290 services, it flagged the cases in the three newest issues.
+- **What I found:** requests the emulator accepts and AWS refuses (invalid names, ranges, policy documents and limits), and operations it answers differently. Services covered include IAM policy evaluation, S3, DynamoDB, SQS, SNS, IAM, KMS, Lambda, EC2, ECS, ECR, ELBv2, RDS, API Gateway, Cognito, EventBridge, Step Functions, CloudWatch, Route 53, SES, Firehose and Kinesis.
+- **How I test:** hand-written probes with boto3 and the AWS CLI for the services most people use, and a generator that reads the constraints in each API's own service model (length, range, pattern, enum, list size) and sends valid requests with one member made invalid. Across about 290 services, it flagged the cases in the three newest issues. For a second pass I ran three AI agents in parallel, one per area (data and messaging, compute and networking, identity and management), each hunting in rounds from new angles and reporting only candidates it had reproduced twice and tied to AWS documentation; each round's findings became issues, and an agent stopped when a round found nothing more.
 - **How I report:** each issue names the operation, shows the exact AWS CLI or boto3 commands against a freshly started emulator, gives the AWS documentation for the expected behavior, and says which emulator version it was checked on. Before filing I search for duplicates and check the issue still reproduces on the newest release. I retest fixes and close the issues that are fixed.
 - **Samples:** [aws-emulator-samples](https://github.com/manojkhanwalkar/aws-emulator-samples) has commented Java programs for the emulator, with CI that runs every sample against the newest release.
 
@@ -75,7 +75,7 @@ More tips from the same work:
 - [Bugs that independent reviewers keep finding](review-bug-classes.md): ten classes of defect in agent and LLM code, with fixes.
 - [Testing LLM code without a model](testing-llm-code-without-a-model.md): scripted placeholders, fake clocks and tests that fail without the fix.
 - [Hardening prompts and replies](hardening-llm-prompts.md): fencing untrusted text, strict parsing and failing closed.
-- [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 58 AWS Emulator reports.
+- [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 99 AWS Emulator reports.
 - [Writing specs coding agents can build from](specs-agents-can-build-from.md): Teaches, Design, Placeholder, Tests, README row.
 - [CI as the gate for agent-written code](ci-gates-for-agent-output.md): coverage, style, Error Prone and pinned actions.
 - [Keeping skill listings within budget](skill-listing-budget.md): measured limits and category plugins.
