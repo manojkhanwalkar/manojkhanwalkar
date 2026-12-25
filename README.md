@@ -72,6 +72,7 @@ Read the practical version: [Using fewer tokens in Claude Code](token-efficiency
 More tips from the same work:
 
 - [Running a pipeline of coding agents](agent-pipeline-tips.md): coder, reviewer and merger agents on different examples, stacked branches and one merge at a time.
+- [Making a coding-agent pipeline faster](agent-pipeline-speed-tips.md): where the time went (mutation runs, not CI), a no-Maven test loop that cut a mutant check from over a minute to about 3 seconds, parallel worktrees with a two-build Maven cap, and five examples per PR.
 - [Bugs that independent reviewers keep finding](review-bug-classes.md): ten classes of defect in agent and LLM code, with fixes.
 - [Testing LLM code without a model](testing-llm-code-without-a-model.md): scripted placeholders, fake clocks and tests that fail without the fix.
 - [Hardening prompts and replies](hardening-llm-prompts.md): fencing untrusted text, strict parsing and failing closed.
