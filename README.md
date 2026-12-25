@@ -79,8 +79,18 @@ More tips from the same work:
 
 Also: [writing specs agents can build from](specs-agents-can-build-from.md) and [keeping skill listings within budget](skill-listing-budget.md).
 
+## Lock-free programming, explained by building it
+
+Lock-free and wait-free code is where "it passed the test" is least believable: a race can hide for millions of runs, and a progress guarantee is a claim about what happens when a thread stops at the worst moment. I am building [lockfree-handbook](https://github.com/manojkhanwalkar/lockfree-handbook), 25 independently runnable Java examples that teach the techniques and check the claims, from a single compare-and-set through the Treiber stack and Michael–Scott queue to hazard pointers, software transactional memory and multi-word CAS. The topics follow *The Art of Multiprocessor Programming*; the code is original, has no runtime dependencies and needs Java 21 or later.
+
+- **Claims that are tested, not asserted:** a shared harness gives every example a linearizability checker, conservation checks (nothing lost, nothing duplicated), seeded and replayable stress runs, and stall tests that freeze a thread at a chosen point and require the others to finish. Every public method documents its progress guarantee and its linearization point.
+- **Reviews that check the tests too:** an independent reviewer agent attacks each pull request with mutants. It replaced a dequeue with a blocking one and showed the stall test still passed, so the test was fixed before merge; it also caught a publication test that could never fail because of final-field semantics.
+- **How it is built:** a spec written as a Claude Doc is split into one file per example, and Claude Code agents build each example in its own worktree. Each is one pull request with a guide, an independent review and security pass, mutation checks, Google Java Style, Error Prone and a 95% coverage gate. CI runs only the examples a change affects.
+- **Where it stands:** the harness, CI and the first examples (the Treiber stack and the Michael–Scott queue) are merged; the rest are being built in the order of the spec.
+
 ## Public repositories
 
 - [claude-skills](https://github.com/manojkhanwalkar/claude-skills): 46 Claude Code skills that take code from pull request to merge with independent review, security and CI discipline, installable as a plugin.
 - [LearningAboutAgents](https://github.com/manojkhanwalkar/LearningAboutAgents): a free course in code on building LLM agents in Java, from first principles to advanced techniques.
 - [aws-emulator-samples](https://github.com/manojkhanwalkar/aws-emulator-samples): commented Java samples for using AWS Emulator with the AWS SDK for Java 2.x.
+- [lockfree-handbook](https://github.com/manojkhanwalkar/lockfree-handbook): 25 runnable Java examples of lock-free and wait-free programming, each with tests that check the progress guarantee and the linearization point (in progress).
