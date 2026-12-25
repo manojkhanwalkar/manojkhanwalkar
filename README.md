@@ -71,15 +71,13 @@ Read the practical version: [Using fewer tokens in Claude Code](token-efficiency
 
 More tips from the same work:
 
-- [Running a pipeline of coding agents](agent-pipeline-tips.md): coder, reviewer and merger agents on different examples, stacked branches and one merge at a time.
-- [Making a coding-agent pipeline faster](agent-pipeline-speed-tips.md): where the time went (mutation runs, not CI), a no-Maven test loop that cut a mutant check from over a minute to about 3 seconds, parallel worktrees with a two-build Maven cap, and five examples per PR.
+- [Running a pipeline of coding agents](agent-pipeline-tips.md) and [making it faster](agent-pipeline-speed-tips.md): coder, reviewer and merger agents, batches of five, parallel reviews, and a no-Maven loop that cut a mutation check from over a minute to about 3 seconds.
 - [Bugs that independent reviewers keep finding](review-bug-classes.md): ten classes of defect in agent and LLM code, with fixes.
-- [Testing LLM code without a model](testing-llm-code-without-a-model.md): scripted placeholders, fake clocks and tests that fail without the fix.
-- [Hardening prompts and replies](hardening-llm-prompts.md): fencing untrusted text, strict parsing and failing closed.
-- [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 99 AWS Emulator reports.
-- [Writing specs coding agents can build from](specs-agents-can-build-from.md): Teaches, Design, Placeholder, Tests, README row.
+- [Testing LLM code without a model](testing-llm-code-without-a-model.md) and [hardening prompts and replies](hardening-llm-prompts.md): scripted placeholders, tests that fail without the fix, fencing untrusted text and strict parsing.
 - [CI as the gate for agent-written code](ci-gates-for-agent-output.md): coverage, style, Error Prone and pinned actions.
-- [Keeping skill listings within budget](skill-listing-budget.md): measured limits and category plugins.
+- [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 99 AWS Emulator reports.
+
+Also: [writing specs agents can build from](specs-agents-can-build-from.md) and [keeping skill listings within budget](skill-listing-budget.md).
 
 ## Public repositories
 
