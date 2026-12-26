@@ -4,7 +4,7 @@ Software engineering executive working on how to build AI agents that are depend
 
 ## Claude Code skills: an engineering team's discipline, as a plugin
 
-[claude-skills](https://github.com/manojkhanwalkar/claude-skills) is the toolkit I wished existed: **46 Claude Code skills, about 5,400 lines of carefully tuned instructions, built and refined over more than 90 reviewed pull requests**. Together they take a change from first commit to merge the way a strong engineering team would, with an independent review, a security pass, green CI and nothing skipped when it is inconvenient.
+[claude-skills](https://github.com/manojkhanwalkar/claude-skills) is the toolkit I wished existed: **46 Claude Code skills, about 5,400 lines of carefully tuned instructions, built and refined over more than 100 reviewed pull requests**. Together they take a change from first commit to merge the way a strong engineering team would, with an independent review, a security pass, green CI and nothing skipped when it is inconvenient.
 
 **What the skills cover**
 
@@ -20,6 +20,7 @@ Software engineering executive working on how to build AI agents that are depend
 - **Built for token budgets:** each skill's description is held under a size limit, and category plugins plus per-project profiles load only the skills a project needs, so the always-on cost stays small.
 - **Engineered like production software:** every change to the skills goes through a reviewed PR and six CI checks (skill validation, an index check, script tests held to 98% coverage, CodeQL, dependency review and secret scanning), with actions pinned and tokens least-privilege.
 - **Honest about privacy:** the plugin has no hooks, telemetry or bundled credentials, and its README lists exactly what it reads, runs and sends.
+- **A standard structure for agent work:** a thin lead session dispatches named subagents that are files (a builder, a report-only reviewer and a fixer, each with its own prompt, tools and model), they return summaries of 12 lines or fewer, and shared lessons live in one file, so the lead's context stays small. The templates are in [`templates/agents/`](https://github.com/manojkhanwalkar/claude-skills/tree/master/templates/agents), and a rule in my global instructions applies them to every new project. The design comes from the configured-subagents chapter of LearningAboutAgents.
 - **Easy to adopt:** a ten-minute getting-started guide, a guided tour of the skills and the working rules behind them, and a plugin prepared for Anthropic's plugin directory.
 
 ```bash
@@ -64,7 +65,7 @@ Agent-heavy work gets expensive fast, and most advice on cutting cost is a guess
 
 - **What the data showed:** about 97% of input tokens were cache re-reads of a growing conversation, background agents used 30 to 40% of everything, one batch-working agent burned about 110M tokens by itself, and a single 40K-character guide was reloaded about 40 times in two weeks.
 - **What it bought:** after I adopted the rules, main-session tokens fell about 30%, the largest agent fell about 80% (from about 110M to about 20M) and polling fell about 40%. A later pass moved routine work from the strongest model to cheaper tiers, after finding that 98% of agent tokens had been going to the most expensive one.
-- **The system behind it:** [19 rules](https://github.com/manojkhanwalkar/claude-skills/blob/master/efficiency.md), each with the number that justified it, enforced inside my skills. A [`token-efficiency-review`](https://github.com/manojkhanwalkar/claude-skills/tree/master/token-efficiency-review) skill re-measures every 10 days from local transcripts, reading only counts and sizes, never your content, and proposes changes backed by data.
+- **The system behind it:** [20 rules](https://github.com/manojkhanwalkar/claude-skills/blob/master/efficiency.md), each with the number that justified it, enforced inside my skills. A [`token-efficiency-review`](https://github.com/manojkhanwalkar/claude-skills/tree/master/token-efficiency-review) skill re-measures every 10 days from local transcripts, reading only counts and sizes, never your content, and proposes changes backed by data.
 - **The rule that matters most:** none of it trades safety for tokens. Every change still goes through a reviewed PR, CI still runs the full suite and coverage gate, and security checks still run. The savings come from doing the same checks with less waste.
 
 Read the practical version: [Using fewer tokens in Claude Code](token-efficiency-tips.md), 19 tips on sessions, reading, builds, agents, reviews and skill listings, each one measured.
@@ -84,9 +85,9 @@ Also: [writing specs agents can build from](specs-agents-can-build-from.md) and 
 Lock-free and wait-free code is where "it passed the test" is least believable: a race can hide for millions of runs, and a progress guarantee is a claim about what happens when a thread stops at the worst moment. I am building [lockfree-handbook](https://github.com/manojkhanwalkar/lockfree-handbook), 25 independently runnable Java examples that teach the techniques and check the claims, from a single compare-and-set through the Treiber stack and Michael–Scott queue to hazard pointers, software transactional memory and multi-word CAS. The topics follow *The Art of Multiprocessor Programming*; the code is original, has no runtime dependencies and needs Java 21 or later.
 
 - **Claims that are tested, not asserted:** a shared harness gives every example a linearizability checker, conservation checks (nothing lost, nothing duplicated), seeded and replayable stress runs, and stall tests that freeze a thread at a chosen point and require the others to finish. Every public method documents its progress guarantee and its linearization point.
-- **Reviews that check the tests too:** an independent reviewer agent attacks each pull request with mutants. It replaced a dequeue with a blocking one and showed the stall test still passed, so the test was fixed before merge; it also caught a publication test that could never fail because of final-field semantics.
-- **How it is built:** a spec written as a Claude Doc is split into one file per example, and Claude Code agents build each example in its own worktree. Each is one pull request with a guide, an independent review and security pass, mutation checks, Google Java Style, Error Prone and a 95% coverage gate. CI runs only the examples a change affects.
-- **Where it stands:** the harness, CI and the first examples (the Treiber stack and the Michael–Scott queue) are merged; the rest are being built in the order of the spec.
+- **Reviews that check the tests too:** an independent reviewer agent attacks each pull request with mutants. It replaced a dequeue with a blocking one and showed the stall test still passed, so the test was fixed before merge; it caught a publication test that could never fail because of final-field semantics, and false sharing that made a striped counter 5 to 10 times slower.
+- **How it is built:** a spec written as a Claude Doc is split into one file per example, and Claude Code agents build each example in its own worktree, defined as subagent files (builder, report-only reviewer, fixer) so the lead session stays small. Each is one pull request with a guide, an independent review and security pass, mutation checks, Google Java Style, Error Prone and a 95% coverage gate. CI runs only the examples a change affects.
+- **Where it stands:** the harness, CI and five examples (the progress-guarantee comparison, the single-producer ring, contended counters, the Treiber stack and the Michael–Scott queue) are merged; registers, snapshots and consensus are in review, and the rest follow in the order of the spec.
 
 ## Public repositories
 
