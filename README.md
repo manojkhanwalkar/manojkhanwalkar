@@ -72,6 +72,7 @@ Read the practical version: [Using fewer tokens in Claude Code](token-efficiency
 
 More tips from the same work:
 
+- [Running autonomous coding agents](autonomous-agent-tips.md): standing approval with hard stops, an orchestrator with a fresh agent per PR, state in files, and surviving usage limits and suspends.
 - [Running a pipeline of coding agents](agent-pipeline-tips.md) and [making it faster](agent-pipeline-speed-tips.md): coder, reviewer and merger agents, batches of five, parallel reviews, and a no-Maven loop that cut a mutation check from over a minute to about 3 seconds.
 - [Bugs that independent reviewers keep finding](review-bug-classes.md): ten classes of defect in agent and LLM code, with fixes.
 - [Testing LLM code without a model](testing-llm-code-without-a-model.md) and [hardening prompts and replies](hardening-llm-prompts.md): scripted placeholders, tests that fail without the fix, fencing untrusted text and strict parsing.
@@ -79,6 +80,17 @@ More tips from the same work:
 - [Black-box testing a service from its API model](black-box-testing-from-api-models.md): the method behind 99 AWS Emulator reports.
 
 Also: [writing specs agents can build from](specs-agents-can-build-from.md) and [keeping skill listings within budget](skill-listing-budget.md).
+
+## Running agents autonomously
+
+I let Claude Code agents carry a long build from spec to merged pull requests with no approval from me between steps, and wrote the rules down once so every session follows them. The run behind this section built 26 workflow examples for LearningAboutAgents as six pull requests. Independent reviews found 7 High and 59 Medium defects across them, all fixed with tests before merge, and CI and the 95% coverage gate stayed green after every merge.
+
+- **Standing approval, short list of hard stops:** agents plan, build, review, fix, merge, sync and start the next task without asking. They stop only for anything destructive outside the repo, changes to permissions or branch protection, a step the permission system blocked, a gate that fails twice, or a decision only I can make. Merge gates are as strict as before.
+- **An orchestrator and a fresh agent per PR:** the main session only dispatches and verifies. Each PR runs in one fresh-context agent that stays around 135K to 220K tokens, and the orchestrator checks the merge, the CI run and the coverage gate itself before the next one starts, so I never clear a context by hand.
+- **State in files, recoverable runs:** a resume file, early commits and a per-PR run ledger. The run survived three usage limits and an overnight suspend by resuming the same agents instead of starting over.
+- **Waiting is cheap, and a block is a stop condition:** agents wait in the foreground, nobody polls, and a step the permission system blocks is reported and left, not worked around.
+
+Read the practical version: [Tips for running autonomous coding agents](autonomous-agent-tips.md), eight tips on approval, orchestration, state, limits, waiting, model choice, permissions and notification.
 
 ## Lock-free programming, explained by building it
 
