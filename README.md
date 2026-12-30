@@ -63,12 +63,13 @@ If you want to learn how agents really work, start at [the concepts guide](https
 
 Agent-heavy work gets expensive fast, and most advice on cutting cost is a guess. I measured mine. Over several weeks of pull requests, reviews, security checks and background agents, I read the numbers out of my own Claude Code transcripts, found where the tokens actually went, and tuned the workflow against them, without ever relaxing a safety gate.
 
-- **What the data showed:** about 97% of input tokens were cache re-reads of a growing conversation, background agents used 30 to 40% of everything, one batch-working agent burned about 110M tokens by itself, and a single 40K-character guide was reloaded about 40 times in two weeks.
-- **What it bought:** after I adopted the rules, main-session tokens fell about 30%, the largest agent fell about 80% (from about 110M to about 20M) and polling fell about 40%. A later pass moved routine work from the strongest model to cheaper tiers, after finding that 98% of agent tokens had been going to the most expensive one.
-- **The system behind it:** [20 rules](https://github.com/manojkhanwalkar/claude-skills/blob/master/efficiency.md), each with the number that justified it, enforced inside my skills. A [`token-efficiency-review`](https://github.com/manojkhanwalkar/claude-skills/tree/master/token-efficiency-review) skill re-measures every 10 days from local transcripts, reading only counts and sizes, never your content, and proposes changes backed by data.
+- **What the data showed:** cache re-reads are about 96% of all tokens, so the bill is context size times turns. In the latest measurement, one long build of 99 agent examples, about 1.5 billion tokens went through this project's sessions, 72% of them in 228 background agents, and under 1% was output.
+- **What it bought:** earlier rounds cut main-session tokens about 30%, the largest agent about 80% and polling about 40%. In the long build, giving each pull request its own coordinating agent cut tokens per changed line by about a third and the main session's share from 41% to 4% (not a controlled comparison: later examples were larger).
+- **What surprised me:** the coordinating agents used more tokens (31% of agent tokens) than the independent reviewers (27%), and one line in a brief, "poll the log", helped produce hundreds of polling commands. Both are now rules.
+- **The system behind it:** [22 rules](https://github.com/manojkhanwalkar/claude-skills/blob/master/efficiency.md), each with the number that justified it, enforced inside my skills. A [`token-efficiency-review`](https://github.com/manojkhanwalkar/claude-skills/tree/master/token-efficiency-review) skill re-measures every 10 days from local transcripts, reading only counts and sizes, never your content, and proposes changes backed by data.
 - **The rule that matters most:** none of it trades safety for tokens. Every change still goes through a reviewed PR, CI still runs the full suite and coverage gate, and security checks still run. The savings come from doing the same checks with less waste.
 
-Read the practical version: [Using fewer tokens in Claude Code](token-efficiency-tips.md), 19 tips on sessions, reading, builds, agents, reviews and skill listings, each one measured.
+Read the practical version: [Using fewer tokens in Claude Code](token-efficiency-tips.md), 21 tips on sessions, reading, builds, agents, reviews and skill listings, each one measured.
 
 More tips from the same work:
 
